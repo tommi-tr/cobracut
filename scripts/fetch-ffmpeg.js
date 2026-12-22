@@ -26,7 +26,7 @@ async function fetchBin(platform, arch) {
     }
     if (platform === process.platform && arch === process.arch) console.log(execFileSync(out, ['-version']).toString().split('\n')[0]);
   }
-  fs.writeFileSync(path.join(dir, 'LICENZA-ffmpeg.txt'), `ffmpeg e ffprobe 6.1.1, licenza GNU GPL v3 (https://www.gnu.org/licenses/gpl-3.0.html).\nEseguibili: https://github.com/eugeneware/ffmpeg-static/releases/tag/${TAG}\nSorgenti: https://ffmpeg.org/releases/ffmpeg-6.1.1.tar.xz\nCobraCut li usa come programmi separati, non modificati.\n`);
+  fs.writeFileSync(path.join(dir, 'LICENZA-ffmpeg.txt'), `ffmpeg e ffprobe 6.x, licenza GNU GPL v3 (https://www.gnu.org/licenses/gpl-3.0.html).\nEseguibili: https://github.com/eugeneware/ffmpeg-static/releases/tag/${TAG}\nSorgenti: https://ffmpeg.org/releases/ (versione indicata da "ffmpeg -version")\nCobraCut li usa come programmi separati, non modificati.\n`);
   return dir;
 }
 (async () => {

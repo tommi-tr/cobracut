@@ -59,6 +59,8 @@ function buildGraph(job, outputs, enc) {
     else lines.push(`${src}${prep},${has(o, true) ? slowly : normal},${post}[${o}${has(o, true) ? 's' : 'n'}]`);
   };
   const window = (g, pathFn, name) => {
+    // ffmpeg 6.0 (the Apple Silicon build) knows the filter as "cv", every other version as "crop@cv".
+    const send = (t, k, v) => `${t} crop@${name} ${k} ${v},${name} ${k} ${v}`;
     const full = g.crop.w >= info.width && g.crop.h >= info.height;
     let chain = 'null';
     if (!full) {
@@ -68,8 +70,8 @@ function buildGraph(job, outputs, enc) {
         const p = pathFn(t0 + i / info.fps), x = Math.round(p.x / 2) * 2, y = Math.round(p.y / 2) * 2;
         first ??= { x, y };
         const t = Math.max(0, (i - 0.2) / info.fps).toFixed(5);
-        if (lx !== null && x !== lx) cmds.push(`${t} crop@${name} x ${x}`);
-        if (ly !== null && y !== ly) cmds.push(`${t} crop@${name} y ${y}`);
+        if (lx !== null && x !== lx) cmds.push(send(t, 'x', x));
+        if (ly !== null && y !== ly) cmds.push(send(t, 'y', y));
         lx = x; ly = y;
       }
       chain = `${cmds.length ? `sendcmd=c='${cmds.join(';')}',` : ''}crop@${name}=w=${g.crop.w}:h=${g.crop.h}:x=${first.x}:y=${first.y}`;
