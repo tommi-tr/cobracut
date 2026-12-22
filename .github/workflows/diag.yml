@@ -1,0 +1,11 @@
+name: Diagnosi
+on: { push: { branches: ["claude/**"], paths: ["test/diag/**"] } }
+permissions: { contents: read }
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && node scripts/fetch-ffmpeg.js && node test/diag/crop.js 2>&1 | cut -c1-900

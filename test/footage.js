@@ -15,7 +15,7 @@ async function shot(out, { size = '3840x2160', fps = 100, seconds, layers = [], 
   args.push('-filter_complex', g, '-map', `[b${layers.length}]`);
   if (audio) args.push('-map', `${layers.length + 1}:a`, '-c:a', audio);
   args.push(...codec, '-t', String(seconds), out);
-  await run('ffmpeg', args);
+  await run('ffmpeg', args, { stallMs: 1200000 });
   return out;
 }
 const X264 = (gop, fmt = 'yuv420p') => ['-c:v', 'libx264', '-preset', 'ultrafast', '-bf', '2', '-x264opts', `keyint=${gop}:min-keyint=${gop}:scenecut=0:open-gop=0`, '-b:v', '60M', '-pix_fmt', fmt, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709'];

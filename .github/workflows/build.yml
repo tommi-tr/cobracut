@@ -1,7 +1,7 @@
 name: Build
 on:
   push:
-    branches: [main, "claude/**"]
+    branches: [main]
     paths-ignore: ["**.md", "docs/**"]
   workflow_dispatch:
 concurrency: { group: "build-${{ github.ref }}", cancel-in-progress: true }
