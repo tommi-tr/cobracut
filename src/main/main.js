@@ -112,7 +112,7 @@ function createWindow() {
 
 const APP = {
   async pickShots() {
-    const r = await dialog.showOpenDialog(win, { title: 'Aggiungi shot', properties: ['openFile', 'multiSelections'], filters: [{ name: 'Video', extensions: ['mp4', 'mov', 'mxf', 'm4v', 'mts', 'm2ts', 'avi', 'mkv', 'MP4', 'MOV', 'MXF', 'MTS'] }] });
+    const r = await dialog.showOpenDialog(win, { title: 'Aggiungi shot', properties: ['openFile', 'multiSelections'], filters: [{ name: 'Video', extensions: ['mp4', 'mov', 'mxf', 'm4v', 'mts', 'm2ts', 'avi', 'mkv', 'webm', 'MP4', 'MOV', 'MXF', 'MTS'] }] });
     return r.filePaths;
   },
   async pickFolder(title) { const r = await dialog.showOpenDialog(win, { title, properties: ['openDirectory', 'createDirectory'] }); return r.filePaths[0] || null; },

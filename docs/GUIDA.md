@@ -38,7 +38,7 @@ Esempio di nome: `C0012_clip03_Monica-Bellucci_V_slomo.mp4`
 
 | Pezzo | Significato |
 |---|---|
-| `C0012` | nome dello shot originale (se due shot si chiamano uguale: `C0012-a`, ecc.) |
+| `C0012` | nome dello shot originale (se due shot si chiamano uguale: `C0012-b`, ecc.) |
 | `clip03` | terza clip di quello shot |
 | `Monica-Bellucci` | personaggio (più persone unite da `-e-`; manca se non hai scritto il nome) |
 | `V` | verticale (`H` = orizzontale) |
