@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'">
+<title>CobraCut</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M23 7.5C20.500 5.200 16.800 4.600 13.500 6 8.600 8 6 13 7 18c1 5.200 5.800 8.600 11 8 2.600-.3 4.700-1.500 6.300-3.400"/><path d="M12 16.500l3.200 3.300L26 9.500"/></svg><span>CobraCut</span></div>
+  <nav id="steps" aria-label="Passaggi">
+    <button data-step="shots"><i>1</i>Shot</button>
+    <button data-step="faces"><i>2</i>Volti</button>
+    <button data-step="clips"><i>3</i>Clip</button>
+  </nav>
+  <div class="tools"><button id="openBook">Rubrica</button><button id="openSettings">Impostazioni</button></div>
+</header>
+<div id="alerts" aria-live="polite"></div>
+<div id="body">
+  <main id="main" tabindex="-1">
+    <section id="shots"></section>
+    <section id="faces" hidden></section>
+    <section id="clips" hidden></section>
+  </main>
+  <aside id="side">
+    <div class="scroll">
+      <h2>Evento</h2>
+      <p class="hint">Serve per nomi, didascalie e metadati Getty. Puoi lasciarlo vuoto.</p>
+      <label>Nome dell’evento<input data-set="event" placeholder="Festival del Cinema di Venezia"></label>
+      <div class="two"><label>Città<input data-set="city" placeholder="Venice"></label><label>Paese<input data-set="country" placeholder="Italy"></label></div>
+      <div class="two"><label>Data<input data-set="date" type="date"></label><label>Fotografo<input data-set="photographer" placeholder="Nome Cognome"></label></div>
+      <h2>Personaggi</h2>
+      <div class="seg" role="radiogroup" aria-label="Chi sceglie i personaggi">
+        <button role="radio" data-auto="false">Scelgo io</button><button role="radio" data-auto="true">Automatico</button>
+      </div>
+      <p class="hint" id="autoHint"></p>
+      <h2>Salva in</h2>
+      <button id="outDir" class="path"></button>
+    </div>
+    <div class="go">
+      <div id="estimate"></div>
+      <button id="action" class="primary"></button>
+    </div>
+  </aside>
+</div>
+<footer id="work" hidden>
+  <div class="track"><b></b></div>
+  <div class="row"><span class="what"></span><span class="eta"></span><button id="stop">Ferma</button></div>
+</footer>
+<div id="drop" hidden><p>Lascia qui shot o cartelle</p></div>
+<dialog id="settings" aria-labelledby="setTitle"></dialog>
+<dialog id="book" aria-labelledby="bookTitle"></dialog>
+<script src="app.js"></script>
+</body>
+</html>

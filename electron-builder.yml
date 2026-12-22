@@ -1,0 +1,45 @@
+appId: it.cobracut.app
+productName: CobraCut
+copyright: CobraCut
+directories: { output: dist, buildResources: build }
+files:
+  - src/**
+  - package.json
+  - "!node_modules/onnxruntime-node/bin/**"
+  - "!node_modules/onnxruntime-node/lib/**/*.map"
+  - node_modules/onnxruntime-node/bin/napi-v6/${platform}/${arch}/**
+asar: true
+asarUnpack:
+  - node_modules/onnxruntime-node/**
+  - node_modules/onnxruntime-common/**
+extraResources:
+  - { from: assets/models, to: assets/models }
+  - { from: "vendor/${platform}-${arch}", to: bin }
+npmRebuild: false
+afterPack: scripts/after-pack.js
+publish: { provider: github, owner: tommi-tr, repo: cobracut, releaseType: release }
+artifactName: "${productName}-${version}-${os}-${arch}.${ext}"
+mac:
+  category: public.app-category.video
+  target:
+    - { target: dmg, arch: [arm64, x64] }
+    - { target: zip, arch: [arm64, x64] }
+  identity: null
+  minimumSystemVersion: "13.0"
+  darkModeSupport: true
+  extendInfo:
+    NSDesktopFolderUsageDescription: CobraCut legge gli shot che scegli e salva le clip.
+    NSDocumentsFolderUsageDescription: CobraCut legge gli shot che scegli e salva le clip.
+    NSDownloadsFolderUsageDescription: CobraCut legge gli shot che scegli e salva le clip.
+    NSRemovableVolumesUsageDescription: CobraCut legge gli shot dalle schede e dai dischi esterni.
+    NSNetworkVolumesUsageDescription: CobraCut legge gli shot dai dischi di rete.
+dmg: { title: CobraCut }
+win:
+  target: [{ target: nsis, arch: [x64] }]
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: always
+  runAfterFinish: true
+  installerLanguages: [it_IT]
+  language: "1040"
