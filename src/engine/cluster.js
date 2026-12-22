@@ -14,24 +14,23 @@ function cluster(shots) {
   items.sort((a, b) => b.weight - a.weight);
   const overlap = (a, b) => a.shot === b.shot && a.t0 < b.t1 && b.t0 < a.t1; // seen together: cannot be one person
   const groups = [];
-  const link = (g, it) => {
-    let s = 0, w = 0;
-    for (const m of g.items) { if (overlap(m, it) && cosine(m.emb, it.emb) < 0.6) return -1; const k = Math.sqrt(m.weight); s += cosine(m.emb, it.emb) * k; w += k; }
-    return s / w;
-  };
+  // Average linkage equals the dot product of weighted sums: a group costs the same however large it is.
+  const add = (g, it) => { const k = Math.sqrt(it.weight); g.items.push(it); g.w += k; for (let i = 0; i < it.emb.length; i++) g.sum[i] += it.emb[i] * k; };
   for (const it of items) {
     let best = null, bs = MERGE;
-    for (const g of groups) { const s = link(g, it); if (s > bs) { bs = s; best = g; } }
-    if (best) best.items.push(it); else groups.push({ items: [it] });
+    for (const g of groups) {
+      const s = cosine(g.sum, it.emb) / g.w;
+      if (s > bs && !g.items.some((m) => overlap(m, it) && cosine(m.emb, it.emb) < 0.6)) { bs = s; best = g; }
+    }
+    if (!best) { best = { items: [], sum: new Float64Array(it.emb.length), w: 0 }; groups.push(best); }
+    add(best, it);
   }
   // The greedy pass depends on order: join groups that ended up close to each other.
-  for (let again = true; again;) {
-    again = false;
-    outer: for (let i = 0; i < groups.length; i++) for (let j = i + 1; j < groups.length; j++) {
-      let s = 0, n = 0, bad = false;
-      for (const a of groups[i].items) for (const b of groups[j].items) { if (overlap(a, b)) bad = true; const k = Math.sqrt(a.weight * b.weight); s += cosine(a.emb, b.emb) * k; n += k; }
-      if (!bad && s / n > MERGE) { groups[i].items.push(...groups[j].items); groups.splice(j, 1); again = true; break outer; }
-    }
+  for (let i = 0; i < groups.length; i++) for (let j = i + 1; j < groups.length; j++) {
+    const a = groups[i], b = groups[j];
+    if (cosine(a.sum, b.sum) / (a.w * b.w) <= MERGE || a.items.some((x) => b.items.some((y) => overlap(x, y)))) continue;
+    for (const it of b.items) add(a, it);
+    groups.splice(j, 1); j = i;
   }
   const people = groups.map((g) => {
     g.items.sort((a, b) => b.best - a.best);
