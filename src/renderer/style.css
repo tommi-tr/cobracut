@@ -24,7 +24,7 @@ p { margin: 0; }
 .mac #bar { padding-left: 88px; }
 #bar button { -webkit-app-region: no-drag; }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 660; letter-spacing: -.01em; }
-.brand svg { width: 24px; fill: none; stroke: var(--pencil); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.brand svg { width: 24px; fill: #f2f2f0; }
 #steps { display: flex; gap: 2px; }
 #steps button { color: var(--soft); display: flex; gap: 8px; align-items: center; padding: 6px 14px; }
 #steps i { font-style: normal; font-size: 12px; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; background: var(--raise); }
