@@ -6,8 +6,8 @@ CobraCut prende i tuoi shot, trova i volti e taglia il maggior numero di clip co
 
 **Mac** (macOS 13 o successivo). Prima controlla il processore in menu Apple > Informazioni su questo Mac.
 
-- Chip Apple (M1, M2, M3…): `CobraCut-1.0.0-mac-arm64.dmg`
-- Processore Intel: `CobraCut-1.0.0-mac-x64.dmg`
+- Chip Apple (M1, M2, M3…): `CobraCut-1.0.1-mac-arm64.dmg`
+- Processore Intel: `CobraCut-1.0.1-mac-x64.dmg`
 
 1. Apri il file .dmg e trascina CobraCut in **Applicazioni**.
 2. Apri CobraCut. La prima volta il Mac lo blocca, perché l'app non è firmata con un certificato Apple.
@@ -15,7 +15,7 @@ CobraCut prende i tuoi shot, trova i volti e taglia il maggior numero di clip co
 
 **Windows** (64 bit)
 
-1. Avvia il file `CobraCut-1.0.0-win-x64.exe`.
+1. Avvia il file `CobraCut-1.0.1-win-x64.exe`.
 2. Se compare l'avviso SmartScreen, premi **"Ulteriori informazioni"** e poi **"Esegui comunque"**.
 
 ## Il primo lavoro in 3 passaggi
